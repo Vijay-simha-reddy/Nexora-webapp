@@ -8,7 +8,7 @@ const POINTS = [
 ];
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
-  const brand = <span className="flex items-center gap-2 text-sm font-semibold"><span className="grid size-8 place-items-center rounded-md bg-fg text-bg"><Bot className="size-4" /></span>Agent Platform</span>;
+  const brand = <span className="flex items-center gap-2 text-sm font-semibold"><span className="grid size-8 place-items-center rounded-md bg-fg text-bg"><Bot className="size-4" /></span>Nexora.ai</span>;
   return (
     <div className="grid min-h-dvh bg-bg lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <aside className="hidden flex-col justify-between border-r bg-canvas p-12 lg:flex">

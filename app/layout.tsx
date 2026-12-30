@@ -3,7 +3,7 @@ import { Providers } from "@/components/providers";
 import "@fontsource-variable/inter";
 import "./globals.css";
 
-export const metadata: Metadata = { title: { default: "Agent Platform", template: "%s · Agent Platform" }, description: "Build, test and deploy AI agents" };
+export const metadata: Metadata = { title: { default: "Nexora.ai", template: "%s · Nexora.ai" }, description: "Build, test and deploy AI agents" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

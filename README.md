@@ -1,4 +1,4 @@
-# AI Agent Builder — Frontend
+# Nexora.ai — Frontend
 
 Next.js dashboard. It needs the API from the sibling `backend-agents` project.
 
