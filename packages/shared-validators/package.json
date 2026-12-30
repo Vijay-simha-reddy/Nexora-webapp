@@ -1,0 +1,1 @@
+{ "name": "@pkg/shared-validators", "version": "1.0.0", "private": true, "type": "module", "exports": { ".": "./src/index.ts" }, "dependencies": { "@pkg/shared-types": "1.0.0", "zod": "^4.6.0" } }

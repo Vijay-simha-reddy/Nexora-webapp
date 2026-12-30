@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The only place colours are defined. canvas = app frame, bg = page surface, surface = raised panels. */
+:root {
+  --canvas: #f4f5f7; --bg: #ffffff; --surface: #ffffff; --muted: #f4f5f7; --border: #e6e8ec; --border-strong: #d3d7de;
+  --fg: #0f1523; --subtle: #5b6478;
+  --primary: #1f5fcc; --primary-hover: #184ea9; --primary-active: #143f8a; --primary-text: #1d57ba; --primary-soft: #edf3fd;
+  --success: #067647; --success-soft: #ecfdf3;
+  --warning: #93540a; --warning-soft: #fdf5e6;
+  --danger: #c4271c; --danger-hover: #a51f16; --danger-soft: #fef3f2;
+  --overlay: rgb(15 21 35 / 0.45);
+  --series-1: #257de0; --series-2: #f47230;
+  color-scheme: light;
+}
+.dark {
+  --canvas: #0a0b0e; --bg: #101216; --surface: #15181d; --muted: #1b1f26; --border: #252a33; --border-strong: #373e4a;
+  --fg: #eceef2; --subtle: #9aa3b4;
+  --primary: #2f6fd8; --primary-hover: #3b7ce6; --primary-active: #2862c2; --primary-text: #84b3fa; --primary-soft: #172540;
+  --success: #5fd39a; --success-soft: #10261c;
+  --warning: #e9b75c; --warning-soft: #2a2113;
+  --danger: #f1847b; --danger-hover: #c4392f; --danger-soft: #2c1715;
+  --overlay: rgb(0 0 0 / 0.65);
+  --series-1: #338ced; --series-2: #e76624;
+  color-scheme: dark;
+}
+@theme inline {
+  --color-canvas: var(--canvas); --color-bg: var(--bg); --color-surface: var(--surface); --color-muted: var(--muted);
+  --color-border: var(--border); --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg); --color-subtle: var(--subtle);
+  --color-primary: var(--primary); --color-primary-hover: var(--primary-hover); --color-primary-active: var(--primary-active);
+  --color-primary-text: var(--primary-text); --color-primary-soft: var(--primary-soft);
+  --color-success: var(--success); --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning); --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger); --color-danger-hover: var(--danger-hover); --color-danger-soft: var(--danger-soft);
+  --color-overlay: var(--overlay);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-xl: 12px;
+  --shadow-raise: 0 1px 2px rgb(15 21 35 / 0.05);
+  --shadow-pop: 0 8px 24px rgb(15 21 35 / 0.12), 0 1px 2px rgb(15 21 35 / 0.08);
+}
+/* Type scale: title 24, section 14 semibold, body 14, label 13 medium, caption 12, metric 24 tabular. */
+@utility text-title { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.022em; }
+@utility text-metric { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+@utility text-caption { font-size: 12px; line-height: 16px; }
+
+/* Wide and tall enough to keep headers in place and scroll only the content below them. */
+@custom-variant tall (@media (min-width: 64rem) and (min-height: 34rem));
+
+@layer base {
+  * { border-color: var(--border); }
+  body { background: var(--canvas); color: var(--fg); font-size: 14px; line-height: 20px; font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  input:focus-visible, textarea:focus-visible { outline-offset: 0; }
+  button:not(:disabled) { cursor: pointer; }
+  input[type="checkbox"], input[type="range"] { accent-color: var(--primary); }
+  svg.lucide { stroke-width: 1.75; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Slim scrollbars without arrow buttons, in the theme's colours. */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border: 3px solid transparent; border-radius: 999px; background-clip: padding-box; min-height: 48px; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--subtle, var(--border-strong)); }
+/* Firefox. Not for others: these properties would switch off the styles above. */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+}
