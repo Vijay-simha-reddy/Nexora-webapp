@@ -7,15 +7,10 @@ import { request } from "@/lib/api";
 import { useOrg, useOrgQuery } from "@/lib/org";
 import { num } from "@/lib/utils";
 import { AgentAvatar } from "./agent-avatar";
+import { Markdown } from "./markdown";
 import { Button } from "./ui/button";
 import { Empty, ErrorState, Loading } from "./ui/display";
 import { Textarea } from "./ui/form";
-
-/** Shows https links, such as a tool's sign-in link, as clickable. */
-function Linked({ text }: { text: string }) {
-  return <>{text.split(/(https:\/\/[^\s<>"'()\[\]`*]+[^\s<>"'()\[\]`*.,;:!?])/).map((part, i) =>
-    i % 2 ? <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="text-accent underline">{part}</a> : part)}</>;
-}
 
 interface Message { role: "user" | "assistant"; content: string; sources?: Source[]; metrics?: RunMetrics; tools?: { name: string; status: string }[]; error?: string }
 
@@ -92,7 +87,7 @@ export function TestChat({ agentId }: { agentId: string }) {
         ) : (
           <div key={i} className="w-fit max-w-[85%] rounded-lg border bg-surface px-3 py-2">
             {m.tools?.map((t, j) => <p key={j} className="text-caption mb-1 flex items-center gap-1.5 text-subtle"><Wrench className="size-3.5" />{t.status === "running" ? "Using" : t.status === "done" ? "Used" : "Failed:"} {t.name}</p>)}
-            <p className="break-words whitespace-pre-wrap">{m.content ? <Linked text={m.content} /> : (!m.error && <span className="animate-pulse text-subtle">Thinking…</span>)}</p>
+            {m.content ? <Markdown text={m.content} /> : (!m.error && <span className="animate-pulse text-subtle">Thinking…</span>)}
             {m.error && <p role="alert" className="text-danger">{m.error}</p>}
             {!!m.sources?.some((s) => s.cited) && <p className="text-caption mt-1 text-subtle">{m.sources.filter((s) => s.cited).map((s) => `[${s.n}] ${s.filename}${s.page ? ` p.${s.page}` : ""}`).join(" · ")}</p>}
             {m.metrics && <p className="text-caption mt-1 text-subtle">{(m.metrics.latencyMs / 1000).toFixed(1)}s · {num(m.metrics.inputTokens + m.metrics.outputTokens)} tokens</p>}
